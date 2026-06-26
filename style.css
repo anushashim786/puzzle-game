@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffeef2 0%, #ffd1dc 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-wrapper {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(5px);
+    max-width: 750px;
+    width: 95%;
+}
+
+h2 {
+    color: #ff477e;
+    margin-bottom: 20px;
+    font-size: 22px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#board, #pieces {
+    width: 306px;
+    height: 306px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 3px dashed #ff758f;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+#board {
+    border-style: solid;
+    background-color: #fff;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    border: 1px dashed #ffe5ec;
+}
+
+.tile {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #fff;
+    background-image: url('bachi.jpg');
+    background-size: 300px 300px;
+    cursor: grab;
+}
+
+.tile:active {
+    cursor: grabbing;
+}
+
+#love-message {
+    margin-top: 20px;
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+#love-message h1 {
+    color: #ff0a54;
+    font-size: 28px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#love-message p {
+    color: #ff477e;
+    font-size: 16px;
+    font-style: italic;
+}
+
+.hearts {
+    font-size: 30px;
+    margin-top: 10px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
